@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useShop } from "./Providers";
 
 const links: [string, string, string][] = [["Women", "/collections/women", "women"], ["Men", "/collections/men", "men"], ["Kids", "/collections/kids", "kids"], ["Brands", "/brands", "brands"], ["Sale", "/collections/sale", "sale"]];
@@ -18,6 +18,14 @@ export function Header({ announcement, soon = [] }: { announcement: { text: stri
   useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; }, [menu]);
   const dismiss = () => { setBar(false); try { sessionStorage.setItem("jf-bar", announcement?.text ?? "x"); } catch { /* ignore */ } };
   const on = (h: string) => path === h || path.startsWith(h + "/");
+  // A glowing pill slides under the tab being pointed at or focused, and rests on the current section.
+  const navRef = useRef<HTMLElement>(null); const pill = useRef<HTMLSpanElement>(null);
+  const glide = (el?: Element | null) => {
+    const p = pill.current; if (!p) return; const t = (el ?? navRef.current?.querySelector(":scope > a.cur")) as HTMLElement | null;
+    if (!t) { p.style.opacity = "0"; return; }
+    p.style.opacity = "1"; p.style.width = `${t.offsetWidth}px`; p.style.transform = `translate3d(${t.offsetLeft}px,0,0)`;
+  };
+  useEffect(() => { glide(); const r = () => glide(); addEventListener("resize", r); document.fonts?.ready.then(r); return () => removeEventListener("resize", r); }, [path]);
   return (
     <>
       {bar && announcement && <div className="announce" role="region" aria-label="Announcement"><p>{announcement.href ? <Link href={announcement.href}>{announcement.text}</Link> : announcement.text}</p><button onClick={dismiss} aria-label="Dismiss announcement">✕</button></div>}
@@ -25,8 +33,9 @@ export function Header({ announcement, soon = [] }: { announcement: { text: stri
         <div className="hdr-in wrap">
           <button className="burger" onClick={() => setMenu(!menu)} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu}><i /><i /><i /></button>
           <Link href="/" className="logo" aria-label="RASHEM ROOH, home"><img src="/brand/logo-horizontal-midnight.svg" alt="RASHEM ROOH" width={139} height={36} /></Link>
-          <nav className={`nav ${menu ? "open" : ""}`} aria-label="Primary">
-            {links.map(([n, h, k]) => <Link key={n} href={h} className={on(h) ? "cur" : ""} aria-current={on(h) ? "page" : undefined}>{n}{soon.includes(k) && <><span className="soon-tag" aria-hidden>Soon</span><span className="sr"> (coming soon)</span></>}</Link>)}
+          <nav ref={navRef} className={`nav ${menu ? "open" : ""}`} aria-label="Primary" onMouseLeave={() => glide()} onBlur={() => glide()}>
+            <span ref={pill} className="nav-pill" aria-hidden />
+            {links.map(([n, h, k]) => <Link key={n} href={h} onMouseEnter={(e) => glide(e.currentTarget)} onFocus={(e) => glide(e.currentTarget)} className={on(h) ? "cur" : ""} aria-current={on(h) ? "page" : undefined}>{n}{soon.includes(k) && <><span className="soon-tag" aria-hidden>Soon</span><span className="sr"> (coming soon)</span></>}</Link>)}
             <div className="nav-extra"><Link href="/account">{user ? "My account" : "Sign in"}</Link><Link href="/wishlist">Wishlist{wishlist.length > 0 ? ` (${wishlist.length})` : ""}</Link><Link href="/collections/new-arrivals">New arrivals</Link><Link href="/track">Track my order</Link><Link href="/size-guide">Size guide</Link><Link href="/pages/contact">Contact</Link></div>
           </nav>
           <button className="search-box" onClick={() => setSearchOpen(true)} aria-label="Search"><Search /><span>Search RASHEM ROOH</span></button>

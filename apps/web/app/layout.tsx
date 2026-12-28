@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "@rashem/design-tokens/tokens.css";
 import "./globals.css";
 import "./fx.css";
+import "./glow.css";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";

@@ -1,0 +1,77 @@
+/* ===== Glow and polish. RASHEM violet and orchid light: soft, never neon. Decoration only; every effect stops for reduced motion. ===== */
+:root{--glow:0 0 0 1px rgba(200,166,223,.55),0 6px 24px -6px rgba(116,49,143,.55);--glow-soft:0 10px 34px -12px rgba(116,49,143,.45);--grad:linear-gradient(120deg,#4a1c63 0%,#74318f 45%,#9b55b8 100%)}
+
+/* header: frosted glass with a hairline of light */
+.hdr{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#c8a6df 30%,#74318f 50%,#c8a6df 70%,transparent);opacity:.8}
+
+/* primary tabs: a glowing pill glides between them */
+.nav{position:relative;gap:var(--space-2)}
+.nav>a{padding:0 14px;z-index:1;transition:color .2s}
+.nav>a::after{display:none}
+.nav>a:hover,.nav>a.cur{color:#4a1c63}
+.nav-pill{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;width:0;opacity:0;border-radius:var(--radius-pill);background:linear-gradient(135deg,rgba(200,166,223,.34),rgba(234,220,242,.7));box-shadow:var(--glow);transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .3s cubic-bezier(.2,.8,.2,1),opacity .2s;pointer-events:none}
+@media(max-width:999px){.nav-pill{display:none}.nav>a.cur{color:var(--flame)}}
+.search-box{transition:box-shadow .3s,border-color .3s}.search-box:hover,.search-box:focus-visible{border-color:#9b55b8;box-shadow:var(--glow)}
+.icons>*{border-radius:50%;transition:box-shadow .25s,background .25s}.icons>*:hover{background:var(--flame-tint);box-shadow:var(--glow)}
+.soon-tag{animation:softpulse 2.8s ease-in-out infinite}
+@keyframes softpulse{0%,100%{box-shadow:0 0 0 0 rgba(200,166,223,0)}50%{box-shadow:0 0 12px 2px rgba(200,166,223,.85)}}
+
+/* chips, filters, size buttons: glowing when chosen */
+.chips button,.fgroup button,.sizes button,.chiplink{transition:transform .2s,box-shadow .25s,border-color .2s,background .2s,color .2s}
+.chips button:hover:not(.on),.fgroup button:hover:not(.on),.sizes button:hover:not(.on):not(.off),.chiplink:hover{border-color:#9b55b8;box-shadow:var(--glow);transform:translateY(-2px)}
+.chips .on,.fgroup .on,.sizes .on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:var(--glow)}
+.kids-theme .chips .on,.kids-theme .fgroup .on,.kids-theme .sizes .on{background:var(--tangerine);color:var(--ink)}
+.chips .tint{color:var(--ink)}
+
+/* buttons: violet light and a passing shine */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .2s,box-shadow .3s,background .2s,border-color .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
+.btn:hover:not(:disabled):not(.disabled)::before{transform:translateX(120%)}
+.btn:hover:not(:disabled):not(.disabled){transform:translateY(-2px);box-shadow:var(--glow-soft)}
+.btn.primary:not(.disabled):not(:disabled){background:var(--grad);border-color:transparent}
+.hero-card .btn{box-shadow:0 0 0 0 rgba(255,255,255,.0)}.hero-card .is-active .btn,.h3-slide.is-active .btn{animation:ctaglow 3.2s ease-in-out 1s infinite}
+@keyframes ctaglow{0%,100%{box-shadow:0 0 0 0 rgba(200,166,223,0)}50%{box-shadow:0 0 28px 4px rgba(200,166,223,.65)}}
+
+/* hero: copy rises in, two slow lights drift */
+.h3-slide.is-active .h3-copy>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.h3-slide.is-active .h3-copy>:nth-child(2){animation-delay:.08s}.h3-slide.is-active .h3-copy>:nth-child(3){animation-delay:.16s}.h3-slide.is-active .h3-copy>a{animation:rise .7s cubic-bezier(.2,.8,.2,1) .24s both,ctaglow 3.2s ease-in-out 1.2s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-card.men::after,.hero-card.neutral::after{content:"";position:absolute;z-index:1;width:46%;aspect-ratio:1;right:8%;top:-12%;border-radius:50%;background:radial-gradient(circle,rgba(200,166,223,.34),transparent 65%);pointer-events:none;animation:orb 11s ease-in-out infinite alternate}
+@keyframes orb{to{transform:translate(-14%,30%) scale(1.15)}}
+.h3-dots button.on{box-shadow:0 0 12px rgba(116,49,143,.6)}
+.h3-btn:hover{box-shadow:var(--glow)}
+.marquee{position:relative}.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:9%;z-index:1;pointer-events:none}.marquee::before{left:0;background:linear-gradient(90deg,var(--ink-ground),transparent)}.marquee::after{right:0;background:linear-gradient(270deg,var(--ink-ground),transparent)}
+
+/* product cards: light gathers round the picture */
+.card-img{transition:box-shadow .35s,transform .35s}
+.card:hover .card-img,.card:focus-within .card-img{box-shadow:0 0 0 2px rgba(155,85,184,.75),0 18px 40px -14px rgba(116,49,143,.6)}
+.badge{box-shadow:0 2px 10px rgba(21,6,25,.16)}
+.heart{transition:transform .2s,box-shadow .25s}.heart:hover{transform:scale(1.14);box-shadow:var(--glow)}.heart.on{animation:pop .4s ease}
+@keyframes pop{40%{transform:scale(1.3)}}
+
+/* colour worlds and gallery glow on hover */
+.world-card{transition:box-shadow .4s}.world-card:hover{box-shadow:0 0 0 1px rgba(200,166,223,.8),0 24px 60px -18px rgba(116,49,143,.75)}
+.bw:hover img{box-shadow:0 0 0 2px rgba(155,85,184,.6),0 22px 48px -18px rgba(116,49,143,.6)}
+
+/* section headings: a thread of light draws itself */
+.sec-head h2{position:relative;padding-bottom:10px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:64px;border-radius:2px;background:linear-gradient(90deg,#74318f,#c8a6df,transparent);box-shadow:0 0 10px rgba(155,85,184,.7)}
+
+/* footer */
+.foot{position:relative}.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#74318f,#c8a6df,#74318f,transparent);box-shadow:0 0 22px 3px rgba(155,85,184,.55)}
+.foot a{transition:color .2s,text-shadow .2s}.foot a:hover{color:#fff;text-shadow:0 0 12px rgba(200,166,223,.95)}
+
+/* scroll arrivals, only where the browser can tie them to scrolling (elsewhere everything is simply visible) */
+@supports (animation-timeline: view()){
+  .grid>.card,.catgrid>*,.worlds-grid>*,.sec-head,.bworld-grid figcaption{animation:arrive both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .sec-head h2::after{animation:draw both;animation-timeline:view();animation-range:entry 20% cover 30%}
+  @keyframes arrive{from{opacity:.01;translate:0 36px}to{opacity:1;translate:0 0}}
+  @keyframes draw{from{width:0}to{width:64px}}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .soon-tag,.btn,.h3-slide .h3-copy>*,.h3-slide.is-active .h3-copy>*,.h3-slide.is-active .h3-copy>a,.h3-slide.is-active .btn,.hero-card::after,.heart.on,.grid>.card,.catgrid>*,.worlds-grid>*,.sec-head,.sec-head h2::after,.bworld-grid figcaption{animation:none!important}
+  .nav-pill,.btn,.btn::before,.chips button,.sizes button{transition:none!important}
+}
+@media print{.nav-pill{display:none}}
