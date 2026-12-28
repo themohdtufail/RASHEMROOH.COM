@@ -66,7 +66,7 @@
 @supports (animation-timeline: view()){
   .grid>.card,.catgrid>*,.worlds-grid>*,.sec-head,.bworld-grid figcaption{animation:arrive both;animation-timeline:view();animation-range:entry 0% entry 45%}
   .sec-head h2::after{animation:draw both;animation-timeline:view();animation-range:entry 20% cover 30%}
-  @keyframes arrive{from{opacity:.01;translate:0 36px}to{opacity:1;translate:0 0}}
+  @keyframes arrive{from{translate:0 32px}to{translate:0 0}}
   @keyframes draw{from{width:0}to{width:64px}}
 }
 
